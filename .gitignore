@@ -1,0 +1,17 @@
+# Local package outputs
+*.zip
+*.tar.gz
+dist/
+
+# Local editor and operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Test caches
+__pycache__/
+*.pyc
+.pytest_cache/

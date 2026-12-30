@@ -1,0 +1,19 @@
+## Interface: 30300
+## Title: DarkHouse Manage Bots
+## Notes: DarkHouse project — Playerbots, group management and Dungeon Clear
+## Notes-ruRU: Проект DarkHouse — управление ботами, составом группы и Dungeon Clear
+## Notes-deDE: Projekt DarkHouse — Playerbots, Gruppenverwaltung und Dungeon Clear
+## Notes-esES: Proyecto DarkHouse — Playerbots, gestión de grupo y Dungeon Clear
+## Notes-frFR: Projet DarkHouse — Playerbots, gestion de groupe et Dungeon Clear
+## Version: 2.1.0
+## Author: Dark™
+## X-Project: DarkHouse
+## X-Website: https://darkhouse.pro
+## SavedVariablesPerCharacter: DarkHouseManageBotsDB
+Locale.lua
+Commands.lua
+Protocol.lua
+Composition.lua
+QuickRecruit.lua
+Dashboard.lua
+Main.lua
