@@ -40,6 +40,7 @@ end
 function methods:GetCenter() return 500,500 end
 function methods:GetFrameLevel() return 1 end
 function methods:GetStringHeight() return 15 end
+function methods:SetVerticalScroll(value) self.verticalScroll=value end
 function methods:GetEffectiveScale() return 1 end
 function CreateFrame(kind,name,parent,template)
   local f=frame(kind,name,parent)
@@ -552,6 +553,44 @@ assert(lastCount()==n+39,"unexpected raid scan traffic")
 assert(rosterRow(raidName(39)).specText.text=="prot" and rosterRow(raidName(39)).ilvlText.text=="111")
 click("DC"); click("Состояние"); tick(); assert(sent[#sent][1]==".dc status" and sent[#sent][2]=="SAY")
 click("DHP"); click("Личная стадия"); tick(); assert(sent[#sent][1]==".dhp stage" and sent[#sent][2]=="SAY")
+do
+  local w=named.DHMBProgressReport
+  assert(w:IsShown() and reportScroll.verticalScroll==0)
+  assert(w.text.text==L("Ожидание ответа сервера..."))
+  event("CHAT_MSG_SYSTEM","Your auction has sold.")
+  event("CHAT_MSG_WHISPER","=== PvE-прогрессия DarkHouse ===","Unknown")
+  assert(w.text.text==L("Ожидание ответа сервера..."))
+  tick(5) -- the first response may arrive later than the old four-second window
+  local ru={"=== PvE-прогрессия DarkHouse ===",
+    "Персонаж: Owner | Личная стадия: 1 | Общая стадия: 11 | Эффективная: 1",
+    "Открыто по прогрессии:", "Наксрамас (10/25); Око Вечности (10)",
+    "[Не выполнено] Очищение Стратхольма (героич.) (500)"}
+  for _,line in ipairs(ru) do event("CHAT_MSG_SYSTEM",line) end
+  local expected={}; for _,line in ipairs(ru) do expected[#expected+1]=P.DisplayText(line) end
+  assert(w.text.text==table.concat(expected,"\n"),"Russian DHP report not rendered")
+  click("PvP"); tick(.5); assert(sent[#sent][1]==".dhp stage","overlapping DHP requests")
+  tick(2); assert(sent[#sent][1]==".dhp pvp")
+  assert(w.text.text==L("Ожидание ответа сервера...") and reportScroll.verticalScroll==0)
+  event("CHAT_MSG_SYSTEM","=== DarkHouse PvP progression ===\nCurrent season: S5 | PvP gear up to ilvl 200")
+  assert(w.text.text:find("Current season: S5",1,true) and not w.text.text:find("Стратхольма",1,true))
+  tick(2)
+  for _,test in ipairs({
+    {"Состояние",".dhp status","DarkHouse Progression: enabled=true access=true dry_run=false safe_mode=false"},
+    {"Проверка правил",".dhp validate","DarkHouse Progression validation: OK"},
+    {"Справка",".dhp help","DarkHouse Progression commands:"}
+  }) do
+    click(test[1]); tick(.5); assert(sent[#sent][1]==test[2])
+    event("CHAT_MSG_SYSTEM",test[3]); assert(w.text.text==test[3])
+    tick(2)
+  end
+  click("Личная стадия"); tick(.5); tick(8)
+  assert(w.text.text==L("Ответ DarkHouse Progressive не получен."))
+  event("CHAT_MSG_SYSTEM",ru[1]); assert(w.text.text==L("Ответ DarkHouse Progressive не получен."))
+  click("Личная стадия"); tick(.5); event("CHAT_MSG_SYSTEM",ru[1])
+  assert(w.text.text==ru[1],"retry after timeout")
+  tick(2)
+  print("PASS 2.1.1 DHP UI: five buttons, delayed RU/EN replies, multiline, request isolation, timeout/retry and scroll reset")
+end
 print("PASS 2.0.2: one roster, filters, iLvl/spec, full/partial group scan, stop, no reply, identity and 40-member raid; "..#sent.." total sends")
 -- 2.0.2.1: original automatic routing, real raid roster with an offline
 -- member without a unit GUID, and the controls from the reported screenshot.

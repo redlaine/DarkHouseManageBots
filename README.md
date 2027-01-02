@@ -7,7 +7,7 @@
 <p align="center">A complete Playerbots companion for the original World of Warcraft: Wrath of the Lich King 3.3.5a client.</p>
 
 <p align="center">
-  <a href="https://github.com/redlaine/DarkHouseManageBots/releases"><img alt="Version 2.1.0 Stable" src="https://img.shields.io/badge/version-2.1.0%20Stable-caa055?style=flat-square"></a>
+  <a href="https://github.com/redlaine/DarkHouseManageBots/releases"><img alt="Version 2.1.1 TEST" src="https://img.shields.io/badge/version-2.1.1%20TEST-caa055?style=flat-square"></a>
   <img alt="WoW 3.3.5a" src="https://img.shields.io/badge/WoW-3.3.5a%20%7C%2030300-497da7?style=flat-square">
   <img alt="AzerothCore Playerbots" src="https://img.shields.io/badge/AzerothCore-Playerbots-263e58?style=flat-square">
   <a href="LICENSE"><img alt="GPL-3.0-only license" src="https://img.shields.io/badge/license-GPL--3.0-3b8062?style=flat-square"></a>
@@ -102,7 +102,9 @@ No server-side installation or restart is required for the addon itself. The rea
 | Change a bot's talent build | Target a supported bot → Tal. → request/select a build → confirm |
 | Switch language | Settings → Interface language → Apply |
 
-## Current release · 2.1.0 Stable
+## Current test build · 2.1.1 TEST
+
+The 2.1.1 test build fixes the DHP report display for the current Russian and English server responses. The stable 2.1.0 gameplay logic and server commands are retained; live acceptance of this fix is pending.
 
 This release stabilizes the 2.0.x series and retains the tested 2.0.7 gameplay logic. The DarkHouse in-game test report confirmed recruitment of 5/10/25/40 members, adding only missing slots, automatic group-to-raid conversion, cancellation and the checked Lua error-free scenarios.
 

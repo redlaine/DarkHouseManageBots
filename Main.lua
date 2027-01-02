@@ -14,9 +14,9 @@ local deferredTarget, compositionReport
 local GroupChannel
 local jobs, lastSend = {}, 0
 local recruitment, quickRecruit
-local progressUntil = 0
+local progressRequest
 local dcFeedback = {untilTime=0, lines=0}
-local progressLines, report, sender = {}, nil, nil
+local report, sender
 local protocol = DHMB_Protocol
 local pending
 local Refresh
@@ -712,8 +712,7 @@ end
 
 local function ShowReport(member)
     if not member or not member.online then return end
-    progressUntil=0
-    progressLines={}
+    progressRequest=nil
     compositionReport={name=member.name,guid=member.guid}
     report.title:SetText(member.name)
     RenderMemberReport()
@@ -1304,7 +1303,7 @@ local function InitAuxiliary(OpenRoster)
     settings = Window("DHMBSettings", 480, 235)
     Label(settings, "GameFontNormalLarge", L("Настройки DarkHouse"), 20, -17)
     Label(settings, "GameFontHighlight", L("Playerbots и Dungeon Clear"), 20, -48)
-    Label(settings, "GameFontHighlightSmall",  "2.1.0  |  " .. L("Проект DarkHouse — darkhouse.pro"), 20, -67)
+    Label(settings, "GameFontHighlightSmall",  "2.1.1-TEST  |  " .. L("Проект DarkHouse — darkhouse.pro"), 20, -67)
     Label(settings, "GameFontHighlightSmall", L("Исполнитель: Dark™"), 20, -83)
     Label(settings, "GameFontHighlight", L("Язык интерфейса"), 20, -117)
     local chosenLanguage = db.language
@@ -1433,6 +1432,7 @@ local function InitUI()
     local content = CreateFrame("Frame", nil, scroll)
     content:SetSize(462, 1)
     scroll:SetScrollChild(content)
+    report.scroll = scroll
     report.content = content
     report.text = Label(content, "GameFontHighlight", "", 0, 0, 458)
     panel:SetMovable(true)
@@ -1694,10 +1694,13 @@ local function InitEvents()
                 end
             end
         elseif event == "CHAT_MSG_SYSTEM" then
-            if now < progressUntil and #progressLines < 70 and protocol.IsProgressLine(message) then
-                progressLines[#progressLines + 1] = protocol.DisplayText(message)
-                report.text:SetText(table.concat(progressLines, "\n"))
-                report.content:SetHeight(math.max(1, report.text:GetStringHeight() + 8))
+            if protocol.AppendProgressReply(progressRequest, message, now) then
+                local text = table.concat(progressRequest.lines, "\n")
+                if progressRequest.truncated then
+                    text = text .. "\n" .. L("Отчёт сокращён. Полный ответ доступен в чате.")
+                end
+                report.text:SetText(text)
+                report.content:SetHeight(math.max(26, report.text:GetStringHeight() + 8))
             end
         elseif event == "CHAT_MSG_WHISPER" then
             local request = requests[author]
@@ -1871,9 +1874,12 @@ local function InitEvents()
                 Refresh()
             end
         end
-        if progressUntil > 0 and now >= progressUntil then
-            progressUntil = 0
-            if #progressLines == 0 then report.text:SetText(L("Ответ DarkHouse Progressive не получен.")) end
+        if progressRequest and now >= progressRequest.deadline then
+            if #progressRequest.lines == 0 then
+                report.text:SetText(L("Ответ DarkHouse Progressive не получен."))
+                report.content:SetHeight(math.max(26, report.text:GetStringHeight() + 8))
+            end
+            progressRequest = nil
         end
         if scanner and scanner.state=="running" and now>=nextScanTick then
             nextScanTick=now+0.25
@@ -1897,7 +1903,7 @@ local function InitEvents()
         end
         local request = name and requests[name]
         if request and now < request.untilTime then return end
-        if command:match("^%.dhp") and now < progressUntil then return end
+        if command:match("^%.dhp") and progressRequest then return end
 
         table.remove(jobs, 1)
         if command:match("^%.playerbots bot addclass ") and not TryRecruitJob(job,now) then return end
@@ -1969,11 +1975,12 @@ local function InitEvents()
             if command:match("^%.dhp") then
                 compositionReport = nil
                 report.title:SetText("DarkHouse Progressive")
-                progressLines = {}
-                progressUntil = now + 4
+                progressRequest = protocol.NewProgressRequest(command, now)
                 report.content:SetHeight(26)
+                report.scroll:SetVerticalScroll(0)
                 report.text:SetText(L("Ожидание ответа сервера..."))
                 report:Show()
+                if report.Raise then report:Raise() end
             end
 
             if command:match("^%.dc ") then

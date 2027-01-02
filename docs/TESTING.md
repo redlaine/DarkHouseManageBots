@@ -2,6 +2,14 @@
 
 DarkHouse Manage Bots targets the original WotLK 3.3.5a client (Interface 30300). The reference server is DarkHouse, running AzerothCore with mod-playerbots. The addon uses client APIs and server-supported commands; it does not implement Playerbots on the server.
 
+## 2.1.1 TEST: DarkHouse Progression reports
+
+The report parser is aligned with the supplied mod-darkhouse-progression source (2027-01-01). Headless tests check eleven response variants (119 server lines), all five DHP commands, the two server languages, formatting, unrelated-message rejection, multi-line replies, timeout, retry, and the report window. The existing headless UI and five localization tests continue to run.
+
+The old four-second English-only filter is replaced with an eight-second initial wait, two-second idle timeout after matching data, and sixteen-second absolute timeout. The window is bounded to 256 lines with an explicit truncation notice; the full chat output is kept. This remains a chat-text parser, not a versioned server protocol; changes to server output may require a parser update.
+
+In-game acceptance: with the module unchanged, install the new addon and restart the UI; click Personal stage, PvP, Status, Validation, and Help, compare the report with chat, scroll to the end, repeat a request, and switch between two reports. Test both server locales if available. Check bot commands and report/gear views afterwards. No worldserver restart is needed.
+
 ## Verification of the 2.1.0 source published here
 
 The 2.1.0 package retains the gameplay logic of 2.0.7. The following checks passed during preparation of the repository:
@@ -34,6 +42,7 @@ Run from the root of this repository using Python 3 and TeX Live's Lua tools (`t
 python3 tests/check_localization.py
 python3 tests/check_legacy_lua.py
 texlua tests/test_dhmb.lua .
+texlua tests/test_progression.lua .
 
 for language in ruRU enUS deDE esES frFR; do
     texlua tests/test_dhmb.lua . "$language"

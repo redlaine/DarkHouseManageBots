@@ -2,6 +2,15 @@
 
 Notable updates to DarkHouse Manage Bots. For the original, detailed Russian development log, see [DEVELOPMENT_HISTORY_RU.md](docs/DEVELOPMENT_HISTORY_RU.md).
 
+## 2.1.1 TEST — 2027-01-02
+
+- Fixed the DHP report window rejecting the current DarkHouse Progression PvE/PvP response formats.
+- Added command-specific parsing of Russian and English system replies for personal stage, PvP, status, validation and help; includes rewards, auction limits, unlocked content, Vault of Archavon and achievement requirements.
+- Collects delayed and multiline replies with bounded initial, idle and hard timeouts; resets scroll and report content for each request.
+- Preserves ordinary chat output, rejects unrelated system lines and leaves command routing/allowlists unchanged.
+- Client-side only; no server module, database or progression mechanics changes.
+- Added 11 response fixtures (119 lines) and UI regression tests. In-game acceptance pending.
+
 ## 2.1.0 Stable — 2026-12-30
 
 - Stable milestone for the 2.0.x series, based on the tested 2.0.7 gameplay logic.

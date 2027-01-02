@@ -7,7 +7,7 @@
 <p align="center">Единый инструмент управления Playerbots для оригинального клиента World of Warcraft: Wrath of the Lich King 3.3.5a.</p>
 
 <p align="center">
-  <a href="https://github.com/redlaine/DarkHouseManageBots/releases"><img alt="Версия 2.1.0 Stable" src="https://img.shields.io/badge/version-2.1.0%20Stable-caa055?style=flat-square"></a>
+  <a href="https://github.com/redlaine/DarkHouseManageBots/releases"><img alt="Версия 2.1.1 TEST" src="https://img.shields.io/badge/version-2.1.1%20TEST-caa055?style=flat-square"></a>
   <img alt="WoW 3.3.5a" src="https://img.shields.io/badge/WoW-3.3.5a%20%7C%2030300-497da7?style=flat-square">
   <img alt="AzerothCore Playerbots" src="https://img.shields.io/badge/AzerothCore-Playerbots-263e58?style=flat-square">
   <a href="LICENSE"><img alt="Лицензия GPL-3.0-only" src="https://img.shields.io/badge/license-GPL--3.0-3b8062?style=flat-square"></a>
@@ -98,7 +98,9 @@ World of Warcraft/
 | Изменить таланты бота | Взять подходящего бота в цель → «Талы» → запросить/выбрать раскладку → подтвердить |
 | Переключить язык | Настройки → Язык интерфейса → Применить язык |
 
-## Текущий релиз · 2.1.0 Stable
+## Текущая тестовая сборка · 2.1.1 TEST
+
+Сборка 2.1.1 TEST исправляет вывод актуальных русских и английских ответов DHP. Игровая логика стабильной 2.1.0 и серверные команды сохранены; требуется проверка в игре.
 
 Стабильный релиз ветки 2.0.x сохраняет игровую логику версии 2.0.7. В игровых тестах DarkHouse подтверждены набор на 5/10/25/40 участников, добавление только недостающих мест, преобразование группы в рейд, остановка набора и отсутствие ошибок Lua в проверенных сценариях.
 

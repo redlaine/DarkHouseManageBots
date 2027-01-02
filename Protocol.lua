@@ -26,17 +26,6 @@ function api.ParseStrategies(message)
     return strategies
 end
 
-function api.IsProgressLine(message)
-    return message:match("^DarkHouse Progression") or message:match("^Global stage:") or
-        message:match("^Character: .- | personal stage:") or
-        message:match("^Stage %d+ requires all") or
-        message:match("^%[Done%] .- %(%d+%)$") or message:match("^%[Missing%] .- %(%d+%)$") or
-        message:match("^PvP eligibility:") or message:match("^Configured stage rules:") or
-        message:match("^Map access rules:") or message:match("^Level: %d+/80%.") or
-        message:match("^ERROR:") or message == "You have reached the highest configured stage." or
-        message:match("^%.dhp ")
-end
-
 local public = {
     [".dhp help"] = true, [".dhp status"] = true, [".dhp stage"] = true,
     [".dhp pvp"] = true, [".dhp validate"] = true,

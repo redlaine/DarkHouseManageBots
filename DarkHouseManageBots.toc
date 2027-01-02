@@ -5,7 +5,7 @@
 ## Notes-deDE: Projekt DarkHouse — Playerbots, Gruppenverwaltung und Dungeon Clear
 ## Notes-esES: Proyecto DarkHouse — Playerbots, gestión de grupo y Dungeon Clear
 ## Notes-frFR: Projet DarkHouse — Playerbots, gestion de groupe et Dungeon Clear
-## Version: 2.1.0
+## Version: 2.1.1-TEST
 ## Author: Dark™
 ## X-Project: DarkHouse
 ## X-Website: https://darkhouse.pro
@@ -13,6 +13,7 @@
 Locale.lua
 Commands.lua
 Protocol.lua
+Progression.lua
 Composition.lua
 QuickRecruit.lua
 Dashboard.lua
